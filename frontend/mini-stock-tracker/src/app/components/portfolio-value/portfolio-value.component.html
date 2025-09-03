@@ -1,0 +1,45 @@
+<div class="portfolio-value-container">
+  <div class="header">
+    <h2>Portfolio Value</h2>
+    <button 
+      class="btn btn-secondary" 
+      (click)="loadPortfolioValue()"
+      [disabled]="isLoading()"
+    >
+      @if (isLoading()) {
+        <span class="spinner-small"></span>
+        Updating...
+      } @else {
+        Refresh
+      }
+    </button>
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-error">
+      {{ error() }}
+    </div>
+  }
+
+  @if (isLoading() && !portfolioValue()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Loading portfolio value...</p>
+    </div>
+  } @else if (portfolioValue()) {
+    <div class="value-display">
+      <div class="total-value">
+        {{ formatCurrency(portfolioValue()!.totalValue) }}
+      </div>
+      @if (lastUpdated()) {
+        <div class="last-updated">
+          Last updated: {{ formatLastUpdated(lastUpdated()!) }}
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <p>No portfolio data available</p>
+    </div>
+  }
+</div>

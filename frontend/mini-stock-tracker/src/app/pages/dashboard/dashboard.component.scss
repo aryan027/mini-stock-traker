@@ -1,0 +1,89 @@
+.dashboard {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 2rem 1rem;
+
+  .app-header {
+    text-align: center;
+    margin-bottom: 3rem;
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #2c3e50;
+      margin: 0 0 0.5rem 0;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #7f8c8d;
+      margin: 0;
+      font-weight: 400;
+    }
+  }
+
+  .main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    .content-grid {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: 1fr 2fr;
+
+      .add-stock-section {
+        min-width: 0;
+      }
+
+      .stock-list-section {
+        min-width: 0;
+      }
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .dashboard {
+    padding: 1.5rem 1rem;
+
+    .app-header {
+      margin-bottom: 2rem;
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .subtitle {
+        font-size: 1rem;
+      }
+    }
+
+    .main-content .content-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 1rem 0.5rem;
+
+    .app-header {
+      margin-bottom: 1.5rem;
+
+      h1 {
+        font-size: 1.75rem;
+      }
+
+      .subtitle {
+        font-size: 0.9rem;
+      }
+    }
+
+    .main-content .content-grid {
+      gap: 1rem;
+    }
+  }
+}
